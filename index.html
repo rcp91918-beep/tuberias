@@ -218,7 +218,7 @@ const SIST={
  SE:{agua:'Propiedades del agua (SE)',flu:'Fluidos comunes (SE)',tl:'Temperatura del agua (°F)',frho:515.379,fmu:47.8803,eps:2,feps:.3048,ur:['slug/ft³','lb·s/ft²'],
   modos:{'Caudal (ft³/s)':[.0283168,0],'Caudal (gal/min)':[6.30902e-5,0],'Velocidad (ft/s)':[.3048,1]},
   u:{D:['ft',1/.3048],A:['ft²',1/.3048**2],v:['ft/s',1/.3048],Q:['ft³/s',1/.0283168],rho:['slug/ft³',1/515.379],mu:['lb·s/ft²',1/47.8803],eps:['ft',1/.3048],h:['ft',1/.3048]}}};
-SIST.SI.u.P=['kPa',1e-3];SIST.SI.fL=1;SIST.SE.u.P=['psi',1/6894.757];SIST.SE.fL=.3048;
+SIST.SI.u.nu=['m²/s',1];SIST.SE.u.nu=['ft²/s',1/.3048**2];SIST.SI.u.P=['kPa',1e-3];SIST.SI.fL=1;SIST.SE.u.P=['psi',1/6894.757];SIST.SE.fL=.3048;
 const st={ix:0,tr:[{tub:TUBOS[0],fil:3,mat:'Acero, comercial o soldado',L:'',acc:[],nom:''}],L:'',acc:[],nom:'',sis:'SI',tub:TUBOS[0],fil:3,mat:'Acero, comercial o soldado',flu:AGUA,temp:'20',rho:'',mu:'',modo:'Caudal (L/s)',val:'1',cat:CATS[0],tab:'',row:0,q:''};
 
 const pack=()=>{st.tr[st.ix]={tub:st.tub,fil:st.fil,mat:st.mat,L:st.L,acc:st.acc,nom:st.nom||''}};
@@ -241,10 +241,10 @@ function interp1d(t,x){const f=t.filas;return t.cols.slice(1).map((_,k)=>{const 
 function interp2d(t,r,c){const f=t.filas.filter(x=>typeof x[0]==='number'),cs=t.cols.slice(1).map(parseFloat);
  return lin(r,f.map(x=>x[0]),f.map(x=>lin(c,cs,x.slice(1))))}
 const ftTabla=n=>n>=.5?(FT.find(([m])=>n<=m)||[0,null])[1]:null;
-function friccion(D,rho,mu,eps,v){const Re=rho*v*D/mu,rr=eps/D;
- if(Re<2300)return{Re,rr,f:64/Re,met:'f = 64/Re (laminar)'};
+function friccion(D,rho,mu,eps,v){const nu=mu/rho,Re=v*D/nu,rr=eps/D;
+ if(Re<2300)return{Re,nu,rr,f:64/Re,met:'f = 64/Re (laminar)'};
  let x=-2*Math.log10(rr/3.7+5.74/Re**.9);for(let i=0;i<60;i++)x=-2*Math.log10(rr/3.7+2.51*x/Re);
- return{Re,rr,f:1/x**2,met:'Ecuación de Colebrook-White'}}
+ return{Re,nu,rr,f:1/x**2,met:'Ecuación de Colebrook-White'}}
 
 /* ---------- calcular ---------- */
 function tramo(tr,Q,rho,mu,S){
@@ -315,14 +315,14 @@ function showRes(){
  let R;try{R=compute();r=R.rs[st.ix]}catch(e){el.className='panel out';el.innerHTML=`<div class="empty"><b>No se puede calcular</b>${esc(e.message||'Revise los datos.')}</div>`;return}
  const[c,reg]=r.Re<2300?['lam','Flujo laminar']:r.Re<4000?['tra','Transición · f poco confiable']:['tur','Flujo turbulento'];
  const u=SIST[st.sis].u,Re=r.Re>=100?Math.round(r.Re).toLocaleString('en-US').replace(/,/g,'\u202f'):g(r.Re);
- const rows=[['Diámetro interior D',r.D,'D'],['Área de flujo A',r.A,'A'],['Velocidad v',r.v,'v'],['Caudal Q',r.Q,'Q'],['Densidad ρ',r.rho,'rho'],['Viscosidad μ',r.mu,'mu'],['Rugosidad ε',r.eps,'eps']]
+ const rows=[['Diámetro interior D',r.D,'D'],['Área de flujo A',r.A,'A'],['Velocidad v',r.v,'v'],['Caudal Q',r.Q,'Q'],['Densidad ρ',r.rho,'rho'],['Viscosidad μ',r.mu,'mu'],['Viscosidad cinemática ν = μ/ρ',r.nu,'nu'],['Rugosidad ε',r.eps,'eps']]
   .map(([a,b,w])=>`<div><dt>${a}</dt><dd>${g(b*u[w][1])} <i>${u[w][0]}</i></dd></div>`).join('');
 const U=SIST[st.sis].u,fx=(x,w)=>`${g(x*U[w][1])} <i>${U[w][0]}</i>`,px=(x,w)=>`${g(x*U[w][1])} ${U[w][0]}`;
  const sK=r.ac.reduce((x,a)=>x+a.n*a.K,0);
  const loss=(r.L>0||r.ac.length)?`<div><span class="ttl">Pérdidas de carga</span><dl class="kv">${r.L>0?`<div><dt>Por fricción h_f (L = ${px(r.L,'h')})</dt><dd>${fx(r.hf,'h')}</dd></div>`:''}${r.ac.length?`<div><dt>Accesorios h_m (ΣK = ${g(sK)})</dt><dd>${fx(r.hm,'h')}</dd></div>`:''}<div><dt>Pérdida total h_L</dt><dd>${fx(r.ht,'h')}</dd></div><div><dt>Caída de presión ΔP</dt><dd>${fx(r.dP,'P')}</dd></div></dl>${r.ac.length?`<small>${r.ac.map(a=>`${a.n} × ${esc(a.name)} (K = ${g(a.K,3)})`).join(' · ')}</small>`:''}</div>`:'';
  const warn=r.v>3?'Velocidad alta (&gt; 3 m/s, referencia para agua): posible ruido y erosión. Considere un diámetro mayor.':r.v<.3?'Velocidad baja (&lt; 0,3 m/s, referencia para agua): riesgo de sedimentación. Considere un diámetro menor.':'';
- const how=`<div><details><summary>Cómo se calculó</summary><p class="how">Valores en SI. <code>Re = ρ·v·D/μ = ${g(r.rho)}·${g(r.v)}·${g(r.D)}/${g(r.mu)}</code>. ${r.Re<2300?'Laminar: <code>f = 64/Re</code>.':'Turbulento: <code>1/√f = −2·log₁₀(ε/(3,7·D) + 2,51/(Re·√f))</code> (Colebrook-White, iterado).'} <code>v²/2g = ${g(r.h)} m</code>.${r.L>0?` <code>h_f = f·(L/D)·v²/2g</code>.`:''}${r.ac.length?` <code>h_m = ΣK·v²/2g</code>; con Le/D, <code>K = ${r.ftv==null?'f':'fT'}·Le/D</code>${r.ftSrc==='Moody'?', con <code>fT = 0,25/[log₁₀(ε/(3,7·D))]²</code> (la tabla de fT solo aplica a acero comercial Cédula 40)':''}.`:''}${r.L>0||r.ac.length?' <code>ΔP = ρ·g·h_L</code>.':''}</p></details></div>`;
- lastTxt=[...(R.rs.length>1?[`${lab(st.ix)} de ${R.rs.length}`]:[]),`${st.tub} · ${T[st.tub].etq[+st.fil]}`,`Fluido: ${st.flu} · Material: ${st.mat}`,`Re = ${Re} (${reg})`,`f (Darcy) = ${r.f.toFixed(5)}`,`v²/2g = ${px(r.h,'h')}`,`v = ${px(r.v,'v')}`,`Q = ${px(r.Q,'Q')}`,`D = ${px(r.D,'D')}`,
+ const how=`<div><details><summary>Cómo se calculó</summary><p class="how">Valores en SI. <code>ν = μ/ρ = ${g(r.mu)}/${g(r.rho)} = ${g(r.nu)} m²/s</code>; <code>Re = v·D/ν = ${g(r.v)}·${g(r.D)}/${g(r.nu)}</code> (D en metros). ${r.Re<2300?'Laminar: <code>f = 64/Re</code>.':'Turbulento: <code>1/√f = −2·log₁₀(ε/(3,7·D) + 2,51/(Re·√f))</code> (Colebrook-White, iterado).'} <code>v²/2g = ${g(r.h)} m</code>.${r.L>0?` <code>h_f = f·(L/D)·v²/2g</code>.`:''}${r.ac.length?` <code>h_m = ΣK·v²/2g</code>; con Le/D, <code>K = ${r.ftv==null?'f':'fT'}·Le/D</code>${r.ftSrc==='Moody'?', con <code>fT = 0,25/[log₁₀(ε/(3,7·D))]²</code> (la tabla de fT solo aplica a acero comercial Cédula 40)':''}.`:''}${r.L>0||r.ac.length?' <code>ΔP = ρ·g·h_L</code>.':''}</p></details></div>`;
+ lastTxt=[...(R.rs.length>1?[`${lab(st.ix)} de ${R.rs.length}`]:[]),`${st.tub} · ${T[st.tub].etq[+st.fil]}`,`Fluido: ${st.flu} · Material: ${st.mat}`,`Re = ${Re} (${reg})`,`f (Darcy) = ${r.f.toFixed(5)}`,`v²/2g = ${px(r.h,'h')}`,`v = ${px(r.v,'v')}`,`ν = ${px(r.nu,'nu')}`,`Q = ${px(r.Q,'Q')}`,`D = ${px(r.D,'D')}`,
   ...(r.L>0?[`h_f = ${px(r.hf,'h')} (L = ${px(r.L,'h')})`]:[]),...(r.ac.length?[`h_m = ${px(r.hm,'h')} (ΣK = ${g(sK)})`]:[]),...(r.L>0||r.ac.length?[`h_L = ${px(r.ht,'h')}`,`ΔP = ${px(r.dP,'P')}`]:[]),...(R.rs.length>1?[`Total de ${R.rs.length} tramos: h_L = ${px(R.tot,'h')}`]:[])].join('\n');
  const sum=R.rs.length>1?`<div><span class="ttl">Resumen de tramos</span><dl class="kv">${R.rs.map((q,i)=>`<div><dt>${esc(lab(i))} · ${esc(q.nm)}</dt><dd>v = ${px(q.v,'v')}<br>Re = ${q.Re>=100?Math.round(q.Re).toLocaleString('en-US').replace(/,/g,'\u202f'):g(q.Re)}<br>h_L = ${px(q.ht,'h')}</dd></div>`).join('')}<div><dt>Pérdida total h_L</dt><dd>${fx(R.tot,'h')}</dd></div><div><dt>Caída de presión total ΔP</dt><dd>${fx(R.rs.reduce((y,q)=>y+q.dP,0),'P')}</dd></div></dl></div>`:'';
  lastR=R;
