@@ -1,5 +1,5 @@
-/* Tuberías · versión 3 (subir este número en cada modificación) */
-const CACHE = "tuberias-v3";
+/* Tuberías · versión 4 (subir este número en cada modificación) */
+const CACHE = "tuberias-v4";
 const ARCHIVOS = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -19,7 +19,7 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(req)
+    fetch(req, { cache: "no-cache" })
       .then((r) => {
         if (r.ok) { const copia = r.clone(); caches.open(CACHE).then((c) => c.put(req, copia)); }
         return r;
