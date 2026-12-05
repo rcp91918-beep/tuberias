@@ -130,6 +130,45 @@ input:disabled{background:var(--acs);color:var(--ac);-webkit-text-fill-color:var
 .hl{background:var(--acs);color:var(--ac);font-weight:700;border-radius:4px;padding:2px 6px}
 .trs{flex-wrap:wrap;overflow:visible;margin:10px 0 0;padding:0}
 .get.rm{width:100%;margin-top:16px;color:var(--err);border-color:var(--err)}
+
+/* ---------- tema colorido ---------- */
+:root{--bg:#FDF1E3;--sf:#fff;--ink:#1B2A35;--mute:#5E6B74;--line:#EBD5B8;--ac:#0A7EA8;--acs:#DDF1F8;--onac:#fff;--lam:#168A52;--tra:#C77700;--tur:#0A7EA8;--sel:#FFE3BF;--warm:#F07F1D;--warms:#FFEBD6;--warmink:#A84B00;--grn:#168A52;--pur:#7A4FD3;--pink:#D63384}
+@media(prefers-color-scheme:dark){:root{--bg:#101C26;--sf:#172A38;--ink:#EAF2F7;--mute:#9DB3C0;--line:#2C4A5C;--ac:#55C8EE;--acs:#12394A;--onac:#052633;--lam:#4CD08A;--tra:#FFB547;--tur:#55C8EE;--sel:#1D4558;--warm:#FFAA55;--warms:#3A2A18;--warmink:#FFB87A;--grn:#4CD08A;--pur:#B59AFF;--pink:#FF8FC0}}
+header{background:linear-gradient(100deg,#0A6C8F 0%,#1B93BE 55%,#F07F1D 135%);border-bottom:0;box-shadow:0 2px 12px rgba(10,108,143,.35)}
+.brand b{color:#fff}.brand span{color:rgba(255,255,255,.88)}
+.brand svg circle:nth-child(1){fill:#FFC24A}.brand svg circle:nth-child(2){fill:#0A6C8F}.brand svg path{stroke:#FFC24A}
+nav button[data-go=calc]{--nc:var(--ac)}nav button[data-go=tablas]{--nc:var(--grn)}nav button[data-go=en]{--nc:var(--warm)}
+nav button svg{color:var(--nc)}
+nav button[aria-current=true]{background:color-mix(in srgb,var(--nc) 18%,transparent);color:var(--nc);font-weight:700}
+.panel{box-shadow:0 2px 10px rgba(240,127,29,.10)}
+#form,#enform{border-top:5px solid var(--warm)}
+#v-tablas .panel{border-top:5px solid var(--grn)}
+.panel h2{color:var(--ac)}
+.ttl{color:var(--warmink)}
+.sec{border-top:2px dashed var(--line)}
+.out{border-top-width:6px;background:linear-gradient(180deg,color-mix(in srgb,var(--c,var(--ac)) 10%,var(--sf)),var(--sf) 170px)}
+.kv>div{background:var(--acs);border-left:4px solid var(--ac);border-radius:8px;padding:8px 10px}
+.kv>div:nth-child(4n+2){background:var(--warms);border-left-color:var(--warm)}
+.kv>div:nth-child(4n+3){background:color-mix(in srgb,var(--grn) 13%,var(--sf));border-left-color:var(--grn)}
+.kv>div:nth-child(4n+4){background:color-mix(in srgb,var(--pur) 13%,var(--sf));border-left-color:var(--pur)}
+.chips button{border-color:var(--line)}
+.chips button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--onac);font-weight:700}
+.trs button[aria-pressed=true]{background:linear-gradient(135deg,var(--warm),#F5B301);border-color:transparent;color:#2B1700}
+#chips button[aria-pressed=true]{background:var(--grn);border-color:var(--grn)}
+.seg button[aria-pressed=true]{background:linear-gradient(135deg,var(--ac),var(--pur));color:var(--onac);font-weight:700}
+.get{border-color:var(--warm);color:var(--warmink);background:var(--warms)}
+.cp{border-color:var(--grn);color:var(--grn)}
+.qty button{background:var(--warms);color:var(--warmink)}
+details summary{color:var(--warmink)}
+.note{background:var(--warms);border-left:4px solid var(--warm);color:var(--ink)}
+.hl{background:var(--warm);color:#2B1700}
+.t-P{color:var(--ac)}.t-z{color:var(--grn)}.t-v{color:var(--warmink)}.t-h{color:var(--pur)}
+.eq span{font-weight:700}
+th{background:var(--warms);color:var(--warmink)}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--acs) 55%,var(--sf))}
+tbody tr.sel td{background:var(--sel)}
+@media(hover:hover){tbody tr:hover td{background:var(--warms)}tbody tr.sel:hover td{background:var(--sel)}}
+@media(min-width:720px){nav button,nav button svg{color:#fff}nav button[aria-current=true]{background:rgba(255,255,255,.25);color:#fff}}
 </style>
 </head>
 <body>
@@ -180,10 +219,11 @@ const SIST={
   modos:{'Caudal (ft³/s)':[.0283168,0],'Caudal (gal/min)':[6.30902e-5,0],'Velocidad (ft/s)':[.3048,1]},
   u:{D:['ft',1/.3048],A:['ft²',1/.3048**2],v:['ft/s',1/.3048],Q:['ft³/s',1/.0283168],rho:['slug/ft³',1/515.379],mu:['lb·s/ft²',1/47.8803],eps:['ft',1/.3048],h:['ft',1/.3048]}}};
 SIST.SI.u.P=['kPa',1e-3];SIST.SI.fL=1;SIST.SE.u.P=['psi',1/6894.757];SIST.SE.fL=.3048;
-const st={ix:0,tr:[{tub:TUBOS[0],fil:3,mat:'Acero, comercial o soldado',L:'',acc:[]}],L:'',acc:[],sis:'SI',tub:TUBOS[0],fil:3,mat:'Acero, comercial o soldado',flu:AGUA,temp:'20',rho:'',mu:'',modo:'Caudal (L/s)',val:'1',cat:CATS[0],tab:'',row:0,q:''};
+const st={ix:0,tr:[{tub:TUBOS[0],fil:3,mat:'Acero, comercial o soldado',L:'',acc:[],nom:''}],L:'',acc:[],nom:'',sis:'SI',tub:TUBOS[0],fil:3,mat:'Acero, comercial o soldado',flu:AGUA,temp:'20',rho:'',mu:'',modo:'Caudal (L/s)',val:'1',cat:CATS[0],tab:'',row:0,q:''};
 
-const pack=()=>{st.tr[st.ix]={tub:st.tub,fil:st.fil,mat:st.mat,L:st.L,acc:st.acc}};
-const unpack=()=>{const t=st.tr[st.ix];Object.assign(st,{tub:t.tub,fil:t.fil,mat:t.mat,L:t.L,acc:t.acc})};
+const pack=()=>{st.tr[st.ix]={tub:st.tub,fil:st.fil,mat:st.mat,L:st.L,acc:st.acc,nom:st.nom||''}};
+const unpack=()=>{const t=st.tr[st.ix];Object.assign(st,{tub:t.tub,fil:t.fil,mat:t.mat,L:t.L,acc:t.acc,nom:t.nom||''})};
+const lab=i=>{const n=String((i===st.ix?st.nom:(st.tr[i]||{}).nom)||'').trim();return 'Tramo '+(i+1)+(n?' ('+n+')':'')};
 /* ---------- utilidades ---------- */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SUP={0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹','-':'⁻'};
@@ -224,7 +264,7 @@ function compute(){
  else{const x=T[S.flu].filas.find(r=>r[0]===st.flu);rho=x[3]*S.frho;mu=x[4]*S.fmu}
  const t1=T[st.tr[0].tub],d1=t1.filas[+st.tr[0].fil][t1.tub[0]]*t1.tub[1],[k,esV]=S.modos[st.modo],x=num(st.val),Q=esV?x*k*Math.PI*d1*d1/4:x*k;
  if(Math.min(rho,mu,Q)<=0)throw new Error('Los valores deben ser positivos.');
- const rs=st.tr.map((tr,i)=>{try{return tramo(tr,Q,rho,mu,S)}catch(e){throw new Error(st.tr.length>1?`Tramo ${i+1}: ${e.message}`:e.message)}});
+ const rs=st.tr.map((tr,i)=>{try{return tramo(tr,Q,rho,mu,S)}catch(e){throw new Error(st.tr.length>1?`${lab(i)}: ${e.message}`:e.message)}});
  return{rs,Q,tot:rs.reduce((y,q)=>y+q.ht,0)}}
 
 function renderForm(){
@@ -233,9 +273,10 @@ function renderForm(){
  <div class="f" style="margin-top:12px"><span>Sistema de unidades</span><div class="seg">${['SI','SE'].map(s=>`<button type="button" data-sis="${s}" aria-pressed="${s===st.sis}">${s==='SI'?'SI · métrico':'SE · inglés'}</button>`).join('')}</div></div>
  ${fld('Fluido',`<select data-k="flu">${opts(fl,st.flu)}</select>`)}
  <div id="fl"></div>
- <div class="row">${fld(n>1?'Dato de flujo (Tramo 1)':'Dato de flujo',`<select data-k="modo">${opts(Object.keys(S.modos).map(x=>[x,x]),st.modo)}</select>`)}${fld('Valor',inp('val',st.val))}</div>${n>1?'<small>El caudal se define en el Tramo 1 y es el mismo en todos los tramos.</small>':''}
+ <div class="row">${fld(n>1?'Dato de flujo ('+lab(0)+')':'Dato de flujo',`<select data-k="modo">${opts(Object.keys(S.modos).map(x=>[x,x]),st.modo)}</select>`)}${fld('Valor',inp('val',st.val))}</div>${n>1?'<small>El caudal se define en el Tramo 1 y es el mismo en todos los tramos.</small>':''}
  <p class="ttl sec">Tramos de tubería</p>
- <div class="chips trs" role="group" aria-label="Tramos">${st.tr.map((_,i)=>`<button type="button" data-tr="${i}" aria-pressed="${i===st.ix}">Tramo ${i+1}</button>`).join('')}${n<6?'<button type="button" data-addtr>+ Tramo</button>':''}</div>
+ <div class="chips trs" role="group" aria-label="Tramos">${st.tr.map((_,i)=>`<button type="button" data-tr="${i}" aria-pressed="${i===st.ix}">${esc(lab(i))}</button>`).join('')}${n<6?'<button type="button" data-addtr>+ Tramo</button>':''}</div>
+ <label class="f"><span>Nombre del tramo (opcional)</span><input data-k="nom" maxlength="12" placeholder="Ej. A, B, C" autocomplete="off" value="${esc(st.nom)}"></label>
  ${fld('Tipo de tubería',`<select data-k="tub">${opts(TUBOS.map(n=>[n,n]),st.tub)}</select>`)}
  ${fld('Tubería',`<select data-k="fil" id="fil">${filOpts()}</select>`)}
  ${fld('Material (rugosidad ε)',`<select data-k="mat">${opts(T[RUG].filas.map(r=>[r[0],r[0]]),st.mat)}</select>`)}
@@ -281,12 +322,12 @@ const U=SIST[st.sis].u,fx=(x,w)=>`${g(x*U[w][1])} <i>${U[w][0]}</i>`,px=(x,w)=>`
  const loss=(r.L>0||r.ac.length)?`<div><span class="ttl">Pérdidas de carga</span><dl class="kv">${r.L>0?`<div><dt>Por fricción h_f (L = ${px(r.L,'h')})</dt><dd>${fx(r.hf,'h')}</dd></div>`:''}${r.ac.length?`<div><dt>Accesorios h_m (ΣK = ${g(sK)})</dt><dd>${fx(r.hm,'h')}</dd></div>`:''}<div><dt>Pérdida total h_L</dt><dd>${fx(r.ht,'h')}</dd></div><div><dt>Caída de presión ΔP</dt><dd>${fx(r.dP,'P')}</dd></div></dl>${r.ac.length?`<small>${r.ac.map(a=>`${a.n} × ${esc(a.name)} (K = ${g(a.K,3)})`).join(' · ')}</small>`:''}</div>`:'';
  const warn=r.v>3?'Velocidad alta (&gt; 3 m/s, referencia para agua): posible ruido y erosión. Considere un diámetro mayor.':r.v<.3?'Velocidad baja (&lt; 0,3 m/s, referencia para agua): riesgo de sedimentación. Considere un diámetro menor.':'';
  const how=`<div><details><summary>Cómo se calculó</summary><p class="how">Valores en SI. <code>Re = ρ·v·D/μ = ${g(r.rho)}·${g(r.v)}·${g(r.D)}/${g(r.mu)}</code>. ${r.Re<2300?'Laminar: <code>f = 64/Re</code>.':'Turbulento: <code>1/√f = −2·log₁₀(ε/(3,7·D) + 2,51/(Re·√f))</code> (Colebrook-White, iterado).'} <code>v²/2g = ${g(r.h)} m</code>.${r.L>0?` <code>h_f = f·(L/D)·v²/2g</code>.`:''}${r.ac.length?` <code>h_m = ΣK·v²/2g</code>; con Le/D, <code>K = ${r.ftv==null?'f':'fT'}·Le/D</code>${r.ftSrc==='Moody'?', con <code>fT = 0,25/[log₁₀(ε/(3,7·D))]²</code> (la tabla de fT solo aplica a acero comercial Cédula 40)':''}.`:''}${r.L>0||r.ac.length?' <code>ΔP = ρ·g·h_L</code>.':''}</p></details></div>`;
- lastTxt=[...(R.rs.length>1?[`Tramo ${st.ix+1} de ${R.rs.length}`]:[]),`${st.tub} · ${T[st.tub].etq[+st.fil]}`,`Fluido: ${st.flu} · Material: ${st.mat}`,`Re = ${Re} (${reg})`,`f (Darcy) = ${r.f.toFixed(5)}`,`v²/2g = ${px(r.h,'h')}`,`v = ${px(r.v,'v')}`,`Q = ${px(r.Q,'Q')}`,`D = ${px(r.D,'D')}`,
+ lastTxt=[...(R.rs.length>1?[`${lab(st.ix)} de ${R.rs.length}`]:[]),`${st.tub} · ${T[st.tub].etq[+st.fil]}`,`Fluido: ${st.flu} · Material: ${st.mat}`,`Re = ${Re} (${reg})`,`f (Darcy) = ${r.f.toFixed(5)}`,`v²/2g = ${px(r.h,'h')}`,`v = ${px(r.v,'v')}`,`Q = ${px(r.Q,'Q')}`,`D = ${px(r.D,'D')}`,
   ...(r.L>0?[`h_f = ${px(r.hf,'h')} (L = ${px(r.L,'h')})`]:[]),...(r.ac.length?[`h_m = ${px(r.hm,'h')} (ΣK = ${g(sK)})`]:[]),...(r.L>0||r.ac.length?[`h_L = ${px(r.ht,'h')}`,`ΔP = ${px(r.dP,'P')}`]:[]),...(R.rs.length>1?[`Total de ${R.rs.length} tramos: h_L = ${px(R.tot,'h')}`]:[])].join('\n');
- const sum=R.rs.length>1?`<div><span class="ttl">Resumen de tramos</span><dl class="kv">${R.rs.map((q,i)=>`<div><dt>Tramo ${i+1} · ${esc(q.nm)}</dt><dd>v = ${px(q.v,'v')}<br>Re = ${q.Re>=100?Math.round(q.Re).toLocaleString('en-US').replace(/,/g,'\u202f'):g(q.Re)}<br>h_L = ${px(q.ht,'h')}</dd></div>`).join('')}<div><dt>Pérdida total h_L</dt><dd>${fx(R.tot,'h')}</dd></div><div><dt>Caída de presión total ΔP</dt><dd>${fx(R.rs.reduce((y,q)=>y+q.dP,0),'P')}</dd></div></dl></div>`:'';
+ const sum=R.rs.length>1?`<div><span class="ttl">Resumen de tramos</span><dl class="kv">${R.rs.map((q,i)=>`<div><dt>${esc(lab(i))} · ${esc(q.nm)}</dt><dd>v = ${px(q.v,'v')}<br>Re = ${q.Re>=100?Math.round(q.Re).toLocaleString('en-US').replace(/,/g,'\u202f'):g(q.Re)}<br>h_L = ${px(q.ht,'h')}</dd></div>`).join('')}<div><dt>Pérdida total h_L</dt><dd>${fx(R.tot,'h')}</dd></div><div><dt>Caída de presión total ΔP</dt><dd>${fx(R.rs.reduce((y,q)=>y+q.dP,0),'P')}</dd></div></dl></div>`:'';
  lastR=R;
  el.className='panel out '+c;
- el.innerHTML=`<div><span class="lbl">Número de Reynolds${R.rs.length>1?` · Tramo ${st.ix+1} de ${R.rs.length}`:''}</span><div class="big">${Re}</div><span class="badge">${reg}</span></div>
+ el.innerHTML=`<div><span class="lbl">Número de Reynolds${R.rs.length>1?` · ${esc(lab(st.ix))} de ${R.rs.length}`:''}</span><div class="big">${Re}</div><span class="badge">${reg}</span></div>
  <div class="two"><div><span class="lbl">Factor de fricción f (Darcy)</span><div class="mid">${r.f.toFixed(5)}</div><small>${r.met}</small></div>
  <div><span class="lbl">Carga de velocidad v²/2g</span><div class="mid">${g(r.h*u.h[1])} <small>${u.h[0]}</small></div><small>v = ${g(r.v*u.v[1])} ${u.v[0]}</small></div></div>
  <div>${pipeSvg(c)}${gauge(r.Re)}</div>
@@ -295,13 +336,14 @@ const U=SIST[st.sis].u,fx=(x,w)=>`${g(x*U[w][1])} <i>${U[w][0]}</i>`,px=(x,w)=>`
 $('#form').addEventListener('input',e=>{
  if(e.target.dataset.acc!==undefined){const v=e.target.value;if(v){const a=st.acc.find(x=>x.k===v);a?a.n++:st.acc.push({k:v,n:1})}e.target.value='';renderAcc();showRes();return}
  const k=e.target.dataset.k;if(!k)return;st[k]=e.target.value;
+ if(k==='nom'){const c=$('#form [data-tr="'+st.ix+'"]');if(c)c.textContent=lab(st.ix)}
  if(k==='tub'){st.fil=0;$('#fil').innerHTML=filOpts()}
  if(k==='flu')renderFl();
  showRes()});
 $('#form').addEventListener('click',e=>{
  const tb=e.target.closest('[data-tr]');
  if(tb){pack();st.ix=+tb.dataset.tr;unpack();renderForm();showRes();return}
- if(e.target.closest('[data-addtr]')){pack();const c=st.tr[st.ix];st.tr.push({tub:c.tub,fil:c.fil,mat:c.mat,L:'',acc:[]});st.ix=st.tr.length-1;unpack();renderForm();showRes();return}
+ if(e.target.closest('[data-addtr]')){pack();const c=st.tr[st.ix];st.tr.push({tub:c.tub,fil:c.fil,mat:c.mat,L:'',acc:[],nom:''});st.ix=st.tr.length-1;unpack();renderForm();showRes();return}
  if(e.target.closest('[data-rmtr]')){st.tr.splice(st.ix,1);st.ix=Math.min(st.ix,st.tr.length-1);unpack();renderForm();showRes();return}
  const q=e.target.closest('[data-q]');if(q){const i=+q.dataset.q,a=st.acc[i];a.n+=+q.dataset.d;if(a.n<1)st.acc.splice(i,1);renderAcc();showRes();return}
  const b=e.target.closest('[data-sis]');if(!b||b.dataset.sis===st.sis)return;
@@ -380,8 +422,10 @@ const MANG='Manual (ingresar γ)',EK=['P1','z1','v1','hA','hR','hL','P2','z2','v
 const SG={P1:1,z1:1,v1:1,hA:1,hR:-1,hL:-1,P2:-1,z2:-1,v2:-1};
 const ENL={P1:'Presión P₁',z1:'Elevación z₁',v1:'Velocidad v₁',hA:'Carga añadida h_A',hR:'Carga retirada h_R',hL:'Pérdidas h_L',P2:'Presión P₂',z2:'Elevación z₂',v2:'Velocidad v₂'};
 const EU={SI:{P:'kPa',g:'kN/m³',L:'m',v:'m/s',k:1,gw:9.81,G:9.80665,f:1},SE:{P:'psi',g:'lb/ft³',L:'ft',v:'ft/s',k:144,gw:62.4,G:32.174,f:1/.3048}};
-const en={sis:'SI',flu:'Agua',gam:'',un:'P2',P1:'',z1:'',v1:'',hA:'',hR:'',hL:'',P2:'',z2:'',v2:''};
+const en={sis:'SI',flu:'Agua',gam:'',n1:'',n2:'',un:'P2',P1:'',z1:'',v1:'',hA:'',hR:'',hL:'',P2:'',z2:'',v2:''};
 let lastR=null;
+const nmE=k=>{const n=String(k.endsWith('1')?en.n1:k.endsWith('2')?en.n2:'').trim();return n?' ('+n+')':''};
+const nameIn=k=>`<label class="f"><span>Nombre del punto (opcional)</span><input data-en="${k}" maxlength="12" placeholder="Ej. A, B, C" autocomplete="off" value="${esc(en[k])}"></label>`;
 const unitOf=k=>k[0]==='P'?EU[en.sis].P:k[0]==='v'?EU[en.sis].v:EU[en.sis].L;
 const numE=(s,w)=>{const x=parseFloat(String(s).replace(',','.'));if(!isFinite(x)||String(s).trim()==='')throw new Error('Falta completar: '+w+'.');return x};
 function enCompute(){
@@ -409,23 +453,24 @@ function renderEn(){
  ${fld('¿Qué quiere calcular?',`<select data-ek="un">${opts(EK.map(k=>[k,ENL[k]]),un)}</select>`)}
  ${fld('Fluido',`<select data-ek="flu">${opts([['Agua','Agua'],...T[S.flu].filas.map(r=>[r[0],r[0]]),[MANG,MANG]],en.flu)}</select>`)}
  ${en.flu===MANG?`<div class="f"><span>Peso específico γ (${E.g})</span><input data-ek="gam" inputmode="decimal" autocomplete="off" value="${esc(en.gam)}"></div>`:''}
- <p class="ttl sec">Punto 1</p>${row('P1')}${row('z1')}${row('v1')}
+ <p class="ttl sec" id="ptt1">Punto 1${nmE('P1')}</p>${nameIn('n1')}${row('P1')}${row('z1')}${row('v1')}
  <p class="ttl sec">Bomba, turbina y pérdidas</p><small>Déjelos vacíos si valen 0.</small>${row('hA')}${row('hR')}${row('hL')}
- <p class="ttl sec">Punto 2</p>${row('P2')}${row('z2')}${row('v2')}`}
+ <p class="ttl sec" id="ptt2">Punto 2${nmE('P2')}</p>${nameIn('n2')}${row('P2')}${row('z2')}${row('v2')}`}
 const EQ=[['P1','P<sub>1</sub>/γ',''],['z1','z<sub>1</sub>',' + '],['v1','v<sub>1</sub>²/2g',' + '],['hA','h<sub>A</sub>',' + '],['hR','h<sub>R</sub>',' − '],['hL','h<sub>L</sub>',' − '],['P2','P<sub>2</sub>/γ',' = '],['z2','z<sub>2</sub>',' + '],['v2','v<sub>2</sub>²/2g',' + ']];
 const TL=[['P₁/γ','P1'],['z₁','z1'],['v₁²/2g','v1'],['h_A','hA'],['h_R','hR'],['h_L','hL'],['P₂/γ','P2'],['z₂','z2'],['v₂²/2g','v2']];
 function showEn(){
  const el=$('#enres'),un=en.un,E=EU[en.sis],inp=$(`#enform [data-e="${un}"]`);let r;
  try{r=enCompute()}catch(e){el.className='panel out';el.innerHTML=`<div class="empty"><b style="color:var(--ink)">Complete los datos</b>${esc(e.message)}</div>`;if(inp)inp.value='';save();return}
  if(inp)inp.value=g(r.u,6);
- const eq=EQ.map(([k,h,op])=>op+(k===un?`<span class="hl">${h}</span>`:h)).join('');
+ const eq=EQ.map(([k,h,op])=>op+(k===un?`<span class="hl">${h}</span>`:`<span class="t-${k[0]}">${h}</span>`)).join('');
  el.className='panel out tur';
- el.innerHTML=`<div><span class="lbl">${ENL[un]}</span><div class="big">${g(r.u,6)} <small style="font-size:22px">${unitOf(un)}</small></div></div>
+ el.innerHTML=`<div><span class="lbl">${ENL[un]}${nmE(un)}</span><div class="big">${g(r.u,6)} <small style="font-size:22px">${unitOf(un)}</small></div></div>
  <div><span class="ttl">Ecuación</span><p class="eq">${eq}</p></div>
- <div><span class="ttl">Balance de cargas</span><dl class="kv">${TL.map(([l,k])=>`<div><dt>${l}</dt><dd>${g(r.hd[k])} <i>${E.L}</i></dd></div>`).join('')}<div><dt>Lado izquierdo</dt><dd>${g(r.left)} <i>${E.L}</i></dd></div><div><dt>Lado derecho</dt><dd>${g(r.right)} <i>${E.L}</i></dd></div></dl><small>γ = ${g(r.gam)} ${E.g}. Use presiones del mismo tipo (manométricas o absolutas) en ambos puntos.</small></div>${r.warn?`<div><p class="warn">${r.warn}</p></div>`:''}`;
+ <div><span class="ttl">Balance de cargas</span><dl class="kv">${TL.map(([l,k])=>`<div><dt>${l}${nmE(k)}</dt><dd>${g(r.hd[k])} <i>${E.L}</i></dd></div>`).join('')}<div><dt>Lado izquierdo</dt><dd>${g(r.left)} <i>${E.L}</i></dd></div><div><dt>Lado derecho</dt><dd>${g(r.right)} <i>${E.L}</i></dd></div></dl><small>γ = ${g(r.gam)} ${E.g}. Use presiones del mismo tipo (manométricas o absolutas) en ambos puntos.</small></div>${r.warn?`<div><p class="warn">${r.warn}</p></div>`:''}`;
  save()}
 $('#enform').addEventListener('input',e=>{
  const t=e.target;
+ if(t.dataset.en){en[t.dataset.en]=t.value;const h=$('#ptt'+t.dataset.en.slice(1));if(h)h.textContent='Punto '+t.dataset.en.slice(1)+nmE(t.dataset.en==='n1'?'P1':'P2');showEn();return}
  if(t.dataset.e)en[t.dataset.e]=t.value;
  else if(t.dataset.ek){en[t.dataset.ek]=t.value;if(t.dataset.ek!=='gam')renderEn()}
  else return;
@@ -439,7 +484,7 @@ function fromCalc(k){
  if(!lastR)return;
  const rs=lastR.rs,E=EU[en.sis],f=E.f,apply=x=>{en[k]=String(Number(x.toPrecision(6)));renderEn();showEn()};
  if(rs.length===1)return apply((k==='hL'?rs[0].ht:rs[0].v)*f);
- const o=rs.map((q,i)=>[i,`Tramo ${i+1} · ${q.nm} — ${k==='hL'?g(q.ht*f)+' '+E.L:g(q.v*f)+' '+E.v}`]);
+ const o=rs.map((q,i)=>[i,`${lab(i)} · ${q.nm} — ${k==='hL'?g(q.ht*f)+' '+E.L:g(q.v*f)+' '+E.v}`]);
  if(k==='hL')o.push(['t',`Total de los ${rs.length} tramos — ${g(lastR.tot*f)} ${E.L}`]);
  const lab=document.createElement('label');
  lab.innerHTML=`<span>${k==='hL'?'Usar pérdida h_L de…':'Usar velocidad de…'}</span><select>${opts(o,'')}</select>`;
@@ -455,7 +500,7 @@ function loadEn(){
 let lastTxt='';const KEY='tuberias-v1';
 function save(){try{pack();const{sis,flu,temp,rho,mu,modo,val,tr,ix}=st;localStorage.setItem(KEY,JSON.stringify({sis,flu,temp,rho,mu,modo,val,tr,ix,en}))}catch(_){}}
 const accOk=a=>a&&/^[el]:\d+$/.test(a.k)&&(a.k[0]==='e'?T[KE]:T[KL]).filas[+a.k.slice(2)]&&a.n>0;
-const normTr=t=>{t=t||{};if(!TUBOS.includes(t.tub)){t.tub=TUBOS[0];t.fil=3}if(!T[t.tub].etq[+t.fil])t.fil=0;if(!T[RUG].filas.some(r=>r[0]===t.mat))t.mat='Acero, comercial o soldado';t.L=String(t.L??'');t.acc=(Array.isArray(t.acc)?t.acc:[]).filter(accOk);return t};
+const normTr=t=>{t=t||{};if(!TUBOS.includes(t.tub)){t.tub=TUBOS[0];t.fil=3}if(!T[t.tub].etq[+t.fil])t.fil=0;if(!T[RUG].filas.some(r=>r[0]===t.mat))t.mat='Acero, comercial o soldado';t.L=String(t.L??'');t.nom=String(t.nom??'').slice(0,12);t.acc=(Array.isArray(t.acc)?t.acc:[]).filter(accOk);return t};
 function load(){
  try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(!x||!SIST[x.sis])return;Object.assign(st,x)}catch(_){return}
  const S=SIST[st.sis];
