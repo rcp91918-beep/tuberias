@@ -199,6 +199,10 @@ tbody tr.sel td,tbody tr.sel:hover td{background:#FFF176!important;color:#1B2A35
 .hd{flex:none;width:26px;height:30px;display:inline-flex;align-items:center;justify-content:center;color:var(--mute);cursor:grab;touch-action:none;border-radius:6px}.hd:active{cursor:grabbing}.hd svg{width:18px;height:18px;fill:currentColor}.hd:focus-visible{outline:2px solid var(--ac)}
 .fr .chk{width:18px;height:18px}.fr .chk svg{width:11px;height:11px}.fr .ft span{flex:none}.fr b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}.fr b i{font-style:normal;font-weight:400}
 nav button[data-go=fav]{--nc:var(--pur)}
+.fgp{margin:10px 0 4px;border-top:1px dashed var(--line);touch-action:pan-y}
+.fgh{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:4px}
+.fgh .fg{flex:1;margin:0;padding:0;border:0}
+.fgp.drag{position:relative;z-index:5;background:var(--sf);box-shadow:0 4px 16px rgba(0,0,0,.28);border-radius:10px;padding:0 8px;border-top-color:transparent}
 </style>
 </head>
 <body>
@@ -405,19 +409,21 @@ function enCards(){
   c['b:L']=['Lado izquierdo',`${g(r.left)} <i>${E.L}</i>`];c['b:R']=['Lado derecho',`${g(r.right)} <i>${E.L}</i>`];return c}catch(_){return null}}
 function renderFav(){
  const el=$('#favp');let R=null;try{R=compute()}catch(_){}
- const eC=enCards(),rows=[];
+ const eC=enCards(),G=new Map();
  for(const k of favs){
-  const [tp,a,b,c]=k.split('|');let org,lbl,val;
-  if(tp==='c'){const i=+a,r=R&&R.rs[i];org=r?`${lab(i)} · ${r.tubn} · ${r.etqn}`:`Tramo ${+a+1}`;lbl=CALC_LBL[b]||b;const cc=calcCards(R,i);val=cc&&cc[b]!==undefined?cc[b]:null}
-  else if(tp==='t'){const t=T[a];if(!t||!t.filas[+b])continue;org=`${a} · ${t.etq[+b]}`;lbl=t.cols[+c];val=esc(fmt(t.filas[+b][+c]))}
-  else if(tp==='e'){org='Energía';const x=eC&&eC[a==='res'?'res':'b:'+b];lbl=x?x[0]:(a==='res'?'Resultado':'Balance');val=x?x[1]:null}
+  const [tp,a,b,c]=k.split('|');let gid,org,lbl,val;
+  if(tp==='c'){const i=+a,r=R&&R.rs[i];gid='c|'+a;org=r?`${lab(i)} · ${r.tubn} · ${r.etqn}`:`Tramo ${+a+1}`;lbl=CALC_LBL[b]||b;const cc=calcCards(R,i);val=cc&&cc[b]!==undefined?cc[b]:null}
+  else if(tp==='t'){const t=T[a];if(!t||!t.filas[+b])continue;gid='t|'+a+'|'+b;org=`${a} · ${t.etq[+b]}`;lbl=t.cols[+c];val=esc(fmt(t.filas[+b][+c]))}
+  else if(tp==='e'){gid='e';org='Energía';const x=eC&&eC[a==='res'?'res':'b:'+b];lbl=x?x[0]:(a==='res'?'Resultado':'Balance');val=x?x[1]:null}
   else continue;
-  rows.push(`<div class="fr" data-k="${esc(k)}">${fs(k)}<div class="ft"><span>${lbl}</span><small>${esc(org)}</small></div><b>${val===null?'<i>sin datos</i>':val}</b><span class="hd" role="button" tabindex="0" aria-label="Arrastrar para ordenar (o flechas arriba y abajo)" title="Arrastrar para ordenar"><svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span></div>`)}
- el.innerHTML=rows.length?`<h2>Favoritos</h2><small>Se actualizan solos. Arrastra ⋮⋮ para ordenar; toca el círculo para quitar.</small><div class="fl" id="fl2">${rows.join('')}</div>`:`<h2>Favoritos</h2><div class="empty">Aún no hay favoritos.<br>Toca el círculo ○ en cualquier cuadrito de Calcular, Tablas o Energía.</div>`}
-function saveOrder(){const l=$('#fl2');if(!l)return;const ord=[...l.children].map(r=>r.dataset.k),rest=favs.filter(k=>!ord.includes(k));favs=[...ord,...rest];saveFav()}
+  if(!G.has(gid))G.set(gid,{org,rows:[]});
+  G.get(gid).rows.push(`<div class="fr" data-k="${esc(k)}">${fs(k)}<div class="ft"><span>${lbl}</span></div><b>${val===null?'<i>sin datos</i>':val}</b></div>`)}
+ const grp=[...G.entries()].map(([gid,g])=>`<section class="fgp" data-g="${esc(gid)}"><div class="fgh"><span class="fg">${esc(g.org)}</span><span class="hd" role="button" tabindex="0" aria-label="Arrastrar el grupo para ordenar (o flechas arriba y abajo)" title="Arrastrar grupo completo"><svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span></div><div class="fl">${g.rows.join('')}</div></section>`).join('');
+ el.innerHTML=G.size?`<h2>Favoritos</h2><small>Se actualizan solos. Arrastra ⋮⋮ en el título naranja para mover el grupo completo; toca el círculo para quitar.</small><div id="fl2">${grp}</div>`:`<h2>Favoritos</h2><div class="empty">Aún no hay favoritos.<br>Toca el círculo ○ en cualquier cuadrito de Calcular, Tablas o Energía.</div>`}
+function saveOrder(){const l=$('#fl2');if(!l)return;const ord=[...l.querySelectorAll('.fr')].map(r=>r.dataset.k),rest=favs.filter(k=>!ord.includes(k));favs=[...ord,...rest];saveFav()}
 $('#favp').addEventListener('pointerdown',e=>{
  const h=e.target.closest('.hd');if(!h)return;e.preventDefault();
- const row=h.closest('.fr'),list=row.parentNode;row.classList.add('drag');
+ const row=h.closest('.fgp'),list=row.parentNode;row.classList.add('drag');
  row.style.transform='none';const grab=e.clientY-row.getBoundingClientRect().top;
  const mv=ev=>{
   row.style.transform='none';const nat=row.getBoundingClientRect().top,h2=row.offsetHeight,top=ev.clientY-grab,ctr=top+h2/2;
@@ -430,7 +436,7 @@ $('#favp').addEventListener('pointerdown',e=>{
  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
 $('#favp').addEventListener('keydown',e=>{
  const h=e.target.closest('.hd');if(!h||!['ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();
- const row=h.closest('.fr'),l=row.parentNode;
+ const row=h.closest('.fgp'),l=row.parentNode;
  if(e.key==='ArrowUp'&&row.previousElementSibling)l.insertBefore(row,row.previousElementSibling);
  else if(e.key==='ArrowDown'&&row.nextElementSibling)l.insertBefore(row,row.nextElementSibling.nextSibling);
  row.querySelector('.hd').focus();saveOrder()});
