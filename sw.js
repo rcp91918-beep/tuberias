@@ -1,5 +1,5 @@
-/* Tuberías · versión 3.5 (subir este número en cada modificación) */
-const CACHE = "tuberias-v3.5";
+/* Tuberías · versión 3.6 (subir este número en cada modificación) */
+const CACHE = "tuberias-v3.6";
 const ARCHIVOS = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 
 self.addEventListener("install", (e) => {
